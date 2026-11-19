@@ -1,0 +1,7 @@
+target_source: GitHub Meta API (api.github.com/meta)
+target_ips: [140.82.112.25]
+tools_used: Nmap, Masscan, Nikto
+scan_score: только собственные ресурсы
+legal_compliance: GitHub Bug Bounty Rules, УК РФ ст.272
+expert: sher5hen
+date: 2026-11-19

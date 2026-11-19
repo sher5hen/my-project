@@ -1,0 +1,3 @@
+Target,Port,Service,Tool,Status,Risk
+140.82.112.25,443,HTTPS,Nmap,Open,Low
+140.82.112.25,443,HTTPS,Nikto,Headers OK,Low

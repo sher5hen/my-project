@@ -1,0 +1,80 @@
+# Nmap 7.98 scan initiated Wed Nov 18 11:10:30 2026 as: nmap -Pn -sV -sC -oN dataset/raw/nmap_result.txt 140.82.112.25
+Nmap scan report for lb-140-82-112-25-iad.github.com (140.82.112.25)
+Host is up (0.12s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT    STATE SERVICE   VERSION
+443/tcp open  ssl/https
+|_ssl-date: TLS randomness does not represent time
+| fingerprint-strings: 
+|   GetRequest, HTTPOptions: 
+|     HTTP/1.1 400 Bad Request
+|     Cache-Control: no-cache
+|     Content-Type: text/html; charset=utf-8
+|     Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+|     X-Content-Type-Options: nosniff
+|     X-Frame-Options: deny
+|     X-XSS-Protection: 0
+|     Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'
+|     connection: close
+|     <html>
+|     <head>
+|     <meta content="origin" name="referrer">
+|     <title>Bad request &middot; GitHub</title>
+|     <meta name="viewport" content="width=device-width">
+|     <style type="text/css" media="screen">
+|     body {
+|     background-color: #f6f8fa;
+|     color: rgba(0, 0, 0, 0.5);
+|     font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;
+|     font-size: 14px;
+|     line-height: 1.5;
+|_    margin: 50px auto; max-width: 600px; text-align: cen
+|_http-title: Bad request &middot; GitHub
+| ssl-cert: Subject: commonName=*.github.com
+| Subject Alternative Name: DNS:*.github.com, DNS:github.com
+| Not valid before: 2026-10-28T00:00:00
+|_Not valid after:  2027-01-25T23:59:59
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port443-TCP:V=7.98%T=SSL%I=7%D=11/18%Time=6AFD87BE%P=x86_64-pc-linux-gn
+SF:u%r(GetRequest,6EE,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nCache-Control
+SF::\x20no-cache\r\nContent-Type:\x20text/html;\x20charset=utf-8\r\nStrict
+SF:-Transport-Security:\x20max-age=31536000;\x20includeSubDomains;\x20prel
+SF:oad\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-Options:\x20deny\r
+SF:\nX-XSS-Protection:\x200\r\nContent-Security-Policy:\x20default-src\x20
+SF:'none';\x20style-src\x20'unsafe-inline'\r\nconnection:\x20close\r\n\r\n
+SF:\r\n<html>\r\n\x20\x20<head>\r\n\x20\x20\x20\x20<meta\x20content=\"orig
+SF:in\"\x20name=\"referrer\">\r\n\x20\x20\x20\x20<title>Bad\x20request\x20
+SF:&middot;\x20GitHub</title>\r\n\x20\x20\x20\x20<meta\x20name=\"viewport\
+SF:"\x20content=\"width=device-width\">\r\n\x20\x20\x20\x20<style\x20type=
+SF:\"text/css\"\x20media=\"screen\">\r\n\x20\x20\x20\x20\x20\x20body\x20{\
+SF:r\n\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20#f6f8fa;\r\n\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20color:\x20rgba\(0,\x200,\x200,\x200\.5\);\
+SF:r\n\x20\x20\x20\x20\x20\x20\x20\x20font-family:\x20-apple-system,BlinkM
+SF:acSystemFont,Segoe\x20UI,Helvetica,Arial,sans-serif,Apple\x20Color\x20E
+SF:moji,Segoe\x20UI\x20Emoji,Segoe\x20UI\x20Symbol;\r\n\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20font-size:\x2014px;\r\n\x20\x20\x20\x20\x20\x20\x20\x20lin
+SF:e-height:\x201\.5;\r\n\x20\x20\x20\x20\x20\x20}\r\n\x20\x20\x20\x20\x20
+SF:\x20\.c\x20{\x20margin:\x2050px\x20auto;\x20max-width:\x20600px;\x20tex
+SF:t-align:\x20cen")%r(HTTPOptions,6EE,"HTTP/1\.1\x20400\x20Bad\x20Request
+SF:\r\nCache-Control:\x20no-cache\r\nContent-Type:\x20text/html;\x20charse
+SF:t=utf-8\r\nStrict-Transport-Security:\x20max-age=31536000;\x20includeSu
+SF:bDomains;\x20preload\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-O
+SF:ptions:\x20deny\r\nX-XSS-Protection:\x200\r\nContent-Security-Policy:\x
+SF:20default-src\x20'none';\x20style-src\x20'unsafe-inline'\r\nconnection:
+SF:\x20close\r\n\r\n\r\n<html>\r\n\x20\x20<head>\r\n\x20\x20\x20\x20<meta\
+SF:x20content=\"origin\"\x20name=\"referrer\">\r\n\x20\x20\x20\x20<title>B
+SF:ad\x20request\x20&middot;\x20GitHub</title>\r\n\x20\x20\x20\x20<meta\x2
+SF:0name=\"viewport\"\x20content=\"width=device-width\">\r\n\x20\x20\x20\x
+SF:20<style\x20type=\"text/css\"\x20media=\"screen\">\r\n\x20\x20\x20\x20\
+SF:x20\x20body\x20{\r\n\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x
+SF:20#f6f8fa;\r\n\x20\x20\x20\x20\x20\x20\x20\x20color:\x20rgba\(0,\x200,\
+SF:x200,\x200\.5\);\r\n\x20\x20\x20\x20\x20\x20\x20\x20font-family:\x20-ap
+SF:ple-system,BlinkMacSystemFont,Segoe\x20UI,Helvetica,Arial,sans-serif,Ap
+SF:ple\x20Color\x20Emoji,Segoe\x20UI\x20Emoji,Segoe\x20UI\x20Symbol;\r\n\x
+SF:20\x20\x20\x20\x20\x20\x20\x20font-size:\x2014px;\r\n\x20\x20\x20\x20\x
+SF:20\x20\x20\x20line-height:\x201\.5;\r\n\x20\x20\x20\x20\x20\x20}\r\n\x2
+SF:0\x20\x20\x20\x20\x20\.c\x20{\x20margin:\x2050px\x20auto;\x20max-width:
+SF:\x20600px;\x20text-align:\x20cen");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 18 11:11:20 2026 -- 1 IP address (1 host up) scanned in 50.70 seconds

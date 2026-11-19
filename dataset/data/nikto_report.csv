@@ -1,0 +1,8 @@
+"Nikto - v2.1.5/2.1.5"
+"lb-140-82-112-25-iad.github.com","140.82.112.25","443","","","",""
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Uncommon header 'strict-transport-security' found, with contents: max-age=31536000; includeSubDomains; preload"
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Uncommon header 'x-frame-options' found, with contents: deny"
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Uncommon header 'x-xss-protection' found, with contents: 0"
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Uncommon header 'x-content-type-options' found, with contents: nosniff"
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Uncommon header 'content-security-policy' found, with contents: default-src 'none'; style-src 'unsafe-inline'"
+"lb-140-82-112-25-iad.github.com","140.82.112.25SCALAR(0x650839f000e0)"443","OSVDB-0","GET","/","Server is using a wildcard certificate: '*.github.com'"
