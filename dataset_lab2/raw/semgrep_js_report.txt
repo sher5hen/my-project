@@ -1,0 +1,43 @@
+                   
+                   
+┌─────────────────┐
+│ 4 Code Findings │
+└─────────────────┘
+                                
+  [36m[22m[24m  vulnerable.js[0m
+     ❱ javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          A CSRF middleware was not detected in your express application. Ensure you are either using one such
+          as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your    
+          routes with a token or cookies.                                                                     
+          Details: https://sg.run/BxzR                                                                        
+                                                                                                              
+            2┆ const app = express();
+   
+    ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
+          escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use
+          'resp.render()' to render safely escaped HTML.                                                      
+          Details: https://sg.run/vzGl                                                                        
+                                                                                                              
+           18┆ res.send(`<h1>Hello, ${name}!</h1>`); // Прямой вывод
+   
+    ❯❱ javascript.express.security.injection.raw-html-format.raw-html-format
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-
+          Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a         
+          sanitization library such as DOMPurify to sanitize the HTML within.                                 
+          Details: https://sg.run/5DO3                                                                        
+                                                                                                              
+           18┆ res.send(`<h1>Hello, ${name}!</h1>`); // Прямой вывод
+   
+   ❯❯❱ javascript.lang.security.detect-child-process.detect-child-process
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected calls to child_process from a function argument `req`. This could lead to a command  
+          injection if the input is user controllable. Try to avoid calls to child_process, and if it is
+          needed ensure user input is correctly sanitized or sandboxed.                                 
+          Details: https://sg.run/l2lo                                                                  
+                                                                                                        
+           25┆ exec(`ping -c 1 ${host}`, (error, stdout) => {
+

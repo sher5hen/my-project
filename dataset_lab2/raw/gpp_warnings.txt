@@ -1,0 +1,4 @@
+vulnerable.cpp: In function ‘void vulnerable_printf(char*)’:
+vulnerable.cpp:16:11: warning: format not a string literal and no format arguments [-Wformat-security]
+   16 |     printf(input);  // ❌ Format string vulnerability
+      |     ~~~~~~^~~~~~~

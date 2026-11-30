@@ -1,0 +1,7 @@
+ID,Language,File,Line,Tool,Vulnerability,CWE,OWASP,CVSS,Raw_Log_File,Expert_Recommendation
+1,JavaScript,vulnerable.js,18,Semgrep,Cross-Site Scripting (XSS),CWE-79,A03:2021 Injection,6.1 (Medium),raw/semgrep_js_report.txt,"Прямой вывод в res.send. Использовать шаблонизатор или экранирование."
+2,JavaScript,vulnerable.js,25,Semgrep,OS Command Injection,CWE-78,A03:2021 Injection,9.8 (Critical),raw/semgrep_js_report.txt,"Вызов exec с пользовательским вводом. Использовать execFile без shell."
+3,JavaScript,vulnerable.js,15,Semgrep,SQL Injection,CWE-89,A03:2021 Injection,9.8 (Critical),raw/semgrep_js_report.txt,"Конкатенация строк в db.get. Использовать параметризованные запросы."
+4,C++,vulnerable.cpp,15,g++,Buffer Overflow,CWE-120,A06:2021 Vulnerable Components,7.5 (High),raw/gpp_warnings.txt,"Использование strcpy. Использовать strncpy и проверять длину."
+5,C++,vulnerable.cpp,21,g++,Format String,CWE-134,A03:2021 Injection,7.5 (High),raw/gpp_warnings.txt,"Передача ввода в printf. Использовать printf(""%s"", input)."
+6,Python,app.py,15,Bandit,SQL Injection,CWE-89,A03:2021 Injection,9.8 (Critical),raw/bandit_report.txt,"Конкатенация строк в запросе. Использовать параметризованные запросы."
