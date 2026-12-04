@@ -1,0 +1,4 @@
+"Target IP","Hostname","Port","Protocol","Method","URL","Nikto Output"
+"192.168.10.44","site02.example.local","80","TCP","GET","/","Missing X-Frame-Options header."
+"192.168.10.44","site02.example.local","80","TCP","GET","/","Missing X-Content-Type-Options header."
+"192.168.10.44","site02.example.local","80","TCP","GET","/static/","Directory indexing found on /static/."

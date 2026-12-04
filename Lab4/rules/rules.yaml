@@ -1,0 +1,262 @@
+# =============================================================================
+# ИАС БИ «Argus» — база экспертных правил
+# -----------------------------------------------------------------------------
+# Формат правила:
+#   id             — уникальный идентификатор (R-XX)
+#   name           — человекочитаемое название
+#   category       — категория инцидента (таксономия системы)
+#   risk_score     — вклад правила в оценку риска (0..10)
+#   description    — пояснение для отчёта
+#   min_count      — минимальное число находок, удовл. условиям (по умолч. 1)
+#   enabled        — включено ли правило
+#   conditions     — условия по полям находки (объединяются по И);
+#                    правило срабатывает, если ХОТЯ БЫ ОДНА находка (или не
+#                    менее min_count находок) удовлетворяет ВСЕМ условиям
+#   recommendations— рекомендации по устранению
+#
+# Доступные операторы условий:
+#   eq, ne     — равно / не равно (число или строка)
+#   in, nin    — входит / не входит в список
+#   contains   — подстрока (без учёта регистра)
+#   regex      — регулярное выражение (без учёта регистра)
+#   gte, lte   — числовое сравнение
+#   exists     — поле присутствует (true/false)
+#
+# Решение об инциденте:
+#   risk = max(риск сработавших правил) + 0.25 * (доп. категории),
+#   итог ограничен 10.0; инцидент подтверждён при risk >= threshold.
+# =============================================================================
+
+threshold: 7.0
+
+rules:
+  - id: "R-01"
+    name: "Открытый Telnet"
+    category: "unauthorized_access"
+    risk_score: 9.0
+    description: "Порт 23 (Telnet) открыт: передача учётных данных в открытом виде, классический вектор несанкционированного доступа."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "port"
+        operator: "eq"
+        value: 23
+    recommendations:
+      - "Закрыть порт 23 (Telnet) на межсетевом экране"
+      - "Перевести удалённое администрирование на SSH"
+
+  - id: "R-02"
+    name: "Открытый FTP"
+    category: "insecure_service"
+    risk_score: 7.5
+    description: "Порт 21 (FTP) открыт: устаревший протокол без шифрования, риск перехвата данных и подбора паролей."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "port"
+        operator: "eq"
+        value: 21
+    recommendations:
+      - "Заменить FTP на SFTP/FTPS"
+      - "Проверить, не разрешён ли анонимный доступ"
+
+  - id: "R-03"
+    name: "SMB доступен извне"
+    category: "unauthorized_access"
+    risk_score: 9.0
+    description: "Порт 445 (SMB) открыт: вектор атак WannaCry/EternalBlue, канал горизонтального перемещения во внутренней сети."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "port"
+        operator: "eq"
+        value: 445
+    recommendations:
+      - "Ограничить доступ к порту 445 межсетевым экраном"
+      - "Убедиться, что установлены актуальные патчи MS17-010"
+
+  - id: "R-04"
+    name: "Открытый RDP"
+    category: "unauthorized_access"
+    risk_score: 8.0
+    description: "Порт 3389 (RDP) открыт: цель для подбора паролей и эксплуатации уязвимостей службы терминалов."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "port"
+        operator: "eq"
+        value: 3389
+    recommendations:
+      - "Разрешить RDP только через VPN"
+      - "Включить NLA (Network Level Authentication)"
+
+  - id: "R-05"
+    name: "Служба СУБД доступна извне"
+    category: "database_exposure"
+    risk_score: 8.5
+    description: "Обнаружен открытый порт службы базы данных: прямая угроза утечки данных и несанкционированных запросов."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "port"
+        operator: "in"
+        value: [1433, 1521, 3306, 5432, 6379, 9200, 11211, 27017]
+    recommendations:
+      - "Запретить внешний доступ к СУБД на межсетевом экране"
+      - "Разрешать подключения только с адресов приложений"
+
+  - id: "R-06"
+    name: "Устаревший Apache httpd"
+    category: "vulnerable_component"
+    risk_score: 7.5
+    description: "Выявлена устаревшая версия Apache (2.2.x или 2.4.49/2.4.50) с известными уязвимостями, включая CVE-2021-41773 (обход пути)."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "product"
+        operator: "contains"
+        value: "Apache"
+      - field: "version"
+        operator: "regex"
+        value: "^2\\.2\\.|^2\\.4\\.(49|50)\\."
+    recommendations:
+      - "Обновить Apache до актуальной стабильной версии"
+      - "Проверить конфигурацию на обход путей (path traversal)"
+
+  - id: "R-07"
+    name: "Устаревший OpenSSH"
+    category: "vulnerable_component"
+    risk_score: 7.5
+    description: "Выявлена версия OpenSSH ниже 7.4 с известными уязвимостями (в т.ч. CVE-2016-10009 при определённых конфигурациях)."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "product"
+        operator: "contains"
+        value: "OpenSSH"
+      - field: "version"
+        operator: "regex"
+        value: "^[0-6]\\.|^7\\.[0-3]"
+    recommendations:
+      - "Обновить OpenSSH до версии 9.x"
+      - "Отключить устаревшие алгоритмы в /etc/ssh/sshd_config"
+
+  - id: "R-08"
+    name: "SQL-инъекция"
+    category: "injection"
+    risk_score: 9.5
+    description: "Обнаружена SQL-инъекция (CWE-89): возможен несанкционированный доступ к данным и их модификация."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "cwe"
+        operator: "eq"
+        value: "CWE-89"
+    recommendations:
+      - "Перевести запросы на параметризованные (prepared statements)"
+      - "Проверить все точки входа пользовательских данных"
+      - "Провести повторное сканирование после исправления"
+
+  - id: "R-09"
+    name: "Межсайтовый скриптинг (XSS)"
+    category: "injection"
+    risk_score: 8.0
+    description: "Обнаружена XSS-уязвимость (CWE-79): возможен перехват сессий пользователей."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "cwe"
+        operator: "eq"
+        value: "CWE-79"
+    recommendations:
+      - "Экранировать вывод пользовательских данных"
+      - "Добавить заголовок Content-Security-Policy"
+
+  - id: "R-10"
+    name: "Доступ к исходному коду и резервным копиям"
+    category: "information_disclosure"
+    risk_score: 8.0
+    description: "Обнаружен доступ к каталогу .git или файлам резервных копий (CWE-538): утечка исходного кода и секретов."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "description"
+        operator: "regex"
+        value: "\\.git|\\.bak|backup|dump\\.sql"
+    recommendations:
+      - "Запретить доступ к /.git/ и *.bak на веб-сервере"
+      - "Сменить секреты (ключи, пароли), которые могли попасть в утечку"
+
+  - id: "R-11"
+    name: "Включён листинг каталогов"
+    category: "information_disclosure"
+    risk_score: 5.5
+    description: "Веб-сервер отдаёт содержимое каталогов (CWE-548): раскрытие структуры приложения."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "description"
+        operator: "regex"
+        value: "directory indexing|index of /"
+    recommendations:
+      - "Отключить autoindex (Apache) или autoindex (nginx)"
+
+  - id: "R-12"
+    name: "Отсутствуют protective-заголовки"
+    category: "misconfiguration"
+    risk_score: 4.0
+    description: "В ответах сервера отсутствуют X-Frame-Options / X-Content-Type-Options (CWE-1021, CWE-693)."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "description"
+        operator: "regex"
+        value: "x-frame-options|x-content-type"
+    recommendations:
+      - "Добавить заголовок X-Frame-Options: DENY"
+      - "Добавить заголовок X-Content-Type-Options: nosniff"
+
+  - id: "R-13"
+    name: "Слабые версии TLS/SSL"
+    category: "weak_cryptography"
+    risk_score: 7.0
+    description: "Служба принимает устаревшие протоколы SSLv2/SSLv3/TLS 1.0 (CWE-327): риск расшифровки и атак типа POODLE."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "description"
+        operator: "regex"
+        value: "SSLv2|SSLv3|TLSv1\\.0"
+    recommendations:
+      - "Отключить SSLv2/SSLv3/TLS 1.0, оставить TLS 1.2+"
+      - "Проверить конфигурацию шифров (Mozilla SSL Configuration Generator)"
+
+  - id: "R-14"
+    name: "Чрезмерная экспозиция портов"
+    category: "excessive_exposure"
+    risk_score: 7.5
+    description: "На цели открыто не менее 50 портов: расширенная поверхность атаки, типично для скомпрометированного или неправильно настроенного узла."
+    min_count: 50
+    enabled: true
+    conditions:
+      - field: "state"
+        operator: "eq"
+        value: "open"
+    recommendations:
+      - "Провести инвентаризацию служб и закрыть неиспользуемые порты"
+      - "Настроить межсетевой экран по принципу минимальных привилегий"
+
+  - id: "R-15"
+    name: "Критическая находка сканера"
+    category: "critical_finding"
+    risk_score: 9.0
+    description: "Хотя бы одна находка классифицирована как critical (страховочное правило поверх профильных правил)."
+    min_count: 1
+    enabled: true
+    conditions:
+      - field: "severity"
+        operator: "eq"
+        value: "critical"
+    recommendations:
+      - "Немедленно подтвердить находку ручной проверкой"
+      - "Уведомить ответственного за информационную безопасность"

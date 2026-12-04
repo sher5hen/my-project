@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИАС БИ «Argus» — дашборд</title>
+<style>
+:root {
+  --bg: #0b1220; --panel: #131d30; --panel2: #0f1828; --line: #22304a;
+  --ink: #e8eef7; --muted: #8fa3bd; --accent: #4da3ff;
+  --critical: #ff5252; --high: #ff9138; --medium: #ffd54f; --low: #4cd97b;
+  --info: #7d93b0; --ok: #2e9e5b; --bad: #d94040;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font-family: 'Segoe UI', 'Noto Sans', Arial, sans-serif; font-size: 14px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+         margin-bottom: 4px; }
+h1 { font-size: 21px; margin: 0; letter-spacing: .02em; }
+.version { color: var(--muted); font-size: 12px; }
+.tagline { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab { padding: 9px 18px; border: 1px solid var(--line); border-radius: 8px;
+       background: var(--panel2); color: var(--muted); cursor: pointer;
+       font-size: 13px; }
+.tab.active { color: var(--ink); border-color: var(--accent);
+              background: #14304d; }
+.card { background: var(--panel); border: 1px solid var(--line);
+        border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
+           color: var(--accent); margin: 0 0 12px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+input[type=text] { background: var(--panel2); border: 1px solid var(--line);
+       color: var(--ink); border-radius: 8px; padding: 9px 12px;
+       font-size: 13px; min-width: 260px; }
+input[type=file] { color: var(--muted); font-size: 13px; max-width: 340px; }
+button { background: var(--accent); color: #06121f; border: none;
+         border-radius: 8px; padding: 9px 18px; font-size: 13px;
+         font-weight: 600; cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent);
+               border: 1px solid var(--accent); font-weight: 500; }
+button:hover { filter: brightness(1.1); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.status { font-size: 13px; }
+.status.err { color: var(--critical); }
+.status.ok { color: var(--low); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+         gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--panel); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; }
+.stat .num { font-size: 26px; font-weight: 700; }
+.stat .lbl { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.verdict { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.badge { padding: 10px 20px; border-radius: 10px; font-size: 15px;
+         font-weight: 700; color: #fff; }
+.badge.bad { background: var(--critical); }
+.badge.good { background: var(--ok); }
+.meter { position: relative; height: 14px; border-radius: 7px; flex: 1;
+         min-width: 220px; margin: 6px 0;
+         background: linear-gradient(90deg, #2e9e5b 0%, #ffd54f 45%,
+                                     #ff9138 70%, #ff5252 100%); }
+.meter .mark { position: absolute; top: -5px; width: 4px; height: 24px;
+               background: #ffffff; border-radius: 2px; }
+.meter .thr { position: absolute; top: -5px; height: 24px;
+              border-left: 2px dashed #cbd6e4; }
+.kv { color: var(--muted); font-size: 13px; }
+.kv b { color: var(--ink); font-size: 15px; }
+
+.bars .brow { display: grid; grid-template-columns: 120px 1fr 40px; gap: 10px;
+              align-items: center; margin: 7px 0; }
+.bars .track { background: var(--panel2); border-radius: 5px; height: 15px; }
+.bars .fill { height: 15px; border-radius: 5px; min-width: 2px; }
+.bars .cap { color: var(--muted); font-size: 13px; }
+
+.sev { display: inline-block; padding: 2px 9px; border-radius: 10px;
+       font-size: 11px; font-weight: 700; text-transform: uppercase;
+       color: #0b1220; }
+.sev.critical { background: var(--critical); color: #fff; }
+.sev.high { background: var(--high); color: #20140a; }
+.sev.medium { background: var(--medium); color: #33290c; }
+.sev.low { background: var(--low); color: #0d2417; }
+.sev.info { background: var(--info); color: #101820; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line);
+         vertical-align: top; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase;
+     letter-spacing: .05em; }
+tr:hover td { background: #182642; }
+.mono { font-family: Consolas, 'Cascadia Code', monospace; font-size: 12px; }
+.clickable { cursor: pointer; }
+.clickable:hover td { background: #1a2c50; }
+
+ul.recs { margin: 4px 0 0; padding-left: 20px; }
+ul.recs li { margin: 4px 0; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters .f { padding: 4px 12px; border-radius: 12px; border: 1px solid var(--line);
+              color: var(--muted); font-size: 12px; cursor: pointer; }
+.filters .f.on { color: var(--ink); border-color: var(--accent);
+                 background: #14304d; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { background: #14304d; color: var(--accent); border-radius: 12px;
+        padding: 3px 11px; font-size: 12px; }
+.rule-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+             margin-bottom: 6px; }
+.rule-head .rid { color: var(--muted); font-family: Consolas, monospace; }
+.rule-head .risk { margin-left: auto; color: var(--high); font-weight: 700; }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+footer { color: var(--muted); font-size: 12px; margin-top: 26px;
+         text-align: center; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ИАС БИ «Argus» — дашборд</h1>
+    <span class="version">v1.0.0</span>
+  </header>
+  <div class="tagline">Информационно-аналитическая система безопасности:
+    анализ логов сканеров и принятие решений об инцидентах ИБ</div>
+
+  <div class="tabs">
+    <div class="tab active" id="tabLocal" onclick="switchTab('local')">Локальный отчёт</div>
+    <div class="tab" id="tabApi" onclick="switchTab('api')">API-сервер</div>
+  </div>
+
+  <!-- Режим 1: локальный JSON-отчёт -->
+  <div id="paneLocal">
+    <div class="card">
+      <h2>Загрузка отчёта</h2>
+      <div class="row">
+        <input type="file" id="fileInput" accept=".json">
+        <span class="status" id="localStatus"></span>
+      </div>
+      <div class="hint">Выберите файл <b>report.json</b>, созданный командой
+        <span class="mono">python3 core/main.py --input &lt;каталог логов&gt;</span>.
+        Дашборд работает полностью офлайн, без сервера.</div>
+    </div>
+  </div>
+
+  <!-- Режим 2: REST API -->
+  <div id="paneApi" style="display:none">
+    <div class="card">
+      <h2>Подключение к REST API</h2>
+      <div class="row">
+        <input type="text" id="apiUrl" value="http://localhost:8080">
+        <button onclick="refreshAnalyses()">Обновить список</button>
+        <span class="status" id="apiStatus"></span>
+      </div>
+      <div class="hint">API запускается командой
+        <span class="mono">./bin/argus-api -addr :8080</span> из корня проекта.
+        Затем выберите анализ из списка или запустите новый.</div>
+    </div>
+    <div class="card">
+      <h2>Новый анализ</h2>
+      <div class="row">
+        <input type="text" id="analyzeDir" placeholder="dataset/scenarios/03_old_apache_git"
+               style="min-width:320px">
+        <button class="ghost" onclick="runAnalyze()">Анализировать каталог</button>
+      </div>
+      <div class="hint">Путь к каталогу с логами относительно корня проекта
+        (например, <span class="mono">../Lab1/dataset/raw</span>).</div>
+    </div>
+    <div class="card">
+      <h2>Выполненные анализы</h2>
+      <div id="analysesList"><div class="empty">Список пуст — нажмите «Обновить список».</div></div>
+    </div>
+  </div>
+
+  <!-- Результат -->
+  <div id="result" style="display:none">
+    <div class="card">
+      <div class="verdict">
+        <span class="badge" id="verdictBadge">—</span>
+        <div>
+          <div class="kv" id="verdictRisk"></div>
+          <div class="kv" id="verdictRules"></div>
+          <div class="kv" id="verdictCats"></div>
+        </div>
+        <div style="flex:1; min-width:240px">
+          <div class="meter" id="meter"></div>
+          <div class="kv" id="meterCaption" style="display:flex; justify-content:space-between">
+            <span>0</span><span id="meterRisk"></span><span id="meterThr"></span><span>10</span>
+          </div>
+        </div>
+      </div>
+      <p id="decisionText" style="margin:14px 0 0"></p>
+    </div>
+
+    <div class="stats" id="statsRow"></div>
+
+    <div class="card">
+      <h2>Распределение по серьёзности</h2>
+      <div class="bars" id="severityBars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Сработавшие экспертные правила</h2>
+      <div id="rulesList"></div>
+    </div>
+
+    <div class="card" id="recsCard" style="display:none">
+      <h2>Рекомендации</h2>
+      <ul class="recs" id="recsList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Находки</h2>
+      <div class="filters" id="sevFilters"></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Цель</th><th>Источник</th><th>Тип</th>
+            <th>Порт / служба</th><th>Серьёзность</th><th>CWE</th><th>Описание</th>
+          </tr></thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>ИАС БИ «Argus» — компонент визуализации (JavaScript).
+    Работает с report.json офлайн или с REST API на Go.</footer>
+</div>
+
+<script>
+'use strict';
+
+var SEV_ORDER = ['critical', 'high', 'medium', 'low', 'info'];
+var SEV_LABEL = { critical: 'критический', high: 'высокий', medium: 'средний',
+                  low: 'низкий', info: 'информационный' };
+var SEV_COLOR = { critical: '#ff5252', high: '#ff9138', medium: '#ffd54f',
+                  low: '#4cd97b', info: '#7d93b0' };
+var activeFilter = 'all';
+
+// ---------------------------------------------------------------------------
+// Утилиты
+// ---------------------------------------------------------------------------
+
+function esc(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function setStatus(id, text, isError) {
+  var el = document.getElementById(id);
+  el.textContent = text || '';
+  el.className = 'status' + (isError ? ' err' : '');
+}
+
+// ---------------------------------------------------------------------------
+// Переключение режимов
+// ---------------------------------------------------------------------------
+
+function switchTab(mode) {
+  var local = mode === 'local';
+  document.getElementById('tabLocal').className = 'tab' + (local ? ' active' : '');
+  document.getElementById('tabApi').className = 'tab' + (!local ? ' active' : '');
+  document.getElementById('paneLocal').style.display = local ? '' : 'none';
+  document.getElementById('paneApi').style.display = local ? 'none' : '';
+}
+
+// ---------------------------------------------------------------------------
+// Режим 1: локальный файл
+// ---------------------------------------------------------------------------
+
+document.getElementById('fileInput').addEventListener('change', function (event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var report = JSON.parse(reader.result);
+      renderReport(report);
+      setStatus('localStatus', 'Отчёт загружен: ' + file.name, false);
+    } catch (err) {
+      setStatus('localStatus', 'Ошибка чтения JSON: ' + err.message, true);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+});
+
+// ---------------------------------------------------------------------------
+// Режим 2: REST API
+// ---------------------------------------------------------------------------
+
+function apiUrl() {
+  return document.getElementById('apiUrl').value.replace(/\/+$/, '');
+}
+
+function refreshAnalyses() {
+  fetch(apiUrl() + '/api/v1/analyses')
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      renderAnalysesList(data.analyses || []);
+      setStatus('apiStatus', 'Подключено, анализов: ' + (data.total || 0), false);
+    })
+    .catch(function (err) {
+      setStatus('apiStatus', 'Нет соединения: ' + err.message, true);
+    });
+}
+
+function renderAnalysesList(list) {
+  var container = document.getElementById('analysesList');
+  if (!list.length) {
+    container.innerHTML = '<div class="empty">Список пуст.</div>';
+    return;
+  }
+  var rows = list.map(function (item) {
+    return '<tr class="clickable" onclick="loadAnalysis(\'' + esc(item.id) + '\')">' +
+      '<td class="mono">' + esc(item.id) + '</td>' +
+      '<td>' + esc(item.name) + '</td>' +
+      '<td>' + esc(item.created_at.replace('T', ' ').slice(0, 19)) + '</td>' +
+      '<td><span class="badge ' + (item.detected ? 'bad' : 'good') + '">' +
+        (item.detected ? 'ИНЦИДЕНТ' : 'чисто') + '</span></td>' +
+      '<td>' + item.risk_score.toFixed(1) + '</td>' +
+      '<td>' + item.findings_total + '</td>' +
+      '<td>' + item.rules_fired + '</td></tr>';
+  }).join('');
+  container.innerHTML =
+    '<table><thead><tr><th>ID</th><th>Скан</th><th>Время</th>' +
+    '<th>Вердикт</th><th>Риск</th><th>Находок</th><th>Правил</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody></table>';
+}
+
+function loadAnalysis(id) {
+  fetch(apiUrl() + '/api/v1/analyses/' + encodeURIComponent(id))
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      renderReport(data.report);
+    })
+    .catch(function (err) {
+      setStatus('apiStatus', 'Ошибка загрузки: ' + err.message, true);
+    });
+}
+
+function runAnalyze() {
+  var dir = document.getElementById('analyzeDir').value.trim();
+  if (!dir) { setStatus('apiStatus', 'Укажите каталог логов', true); return; }
+  setStatus('apiStatus', 'Выполняется анализ…', false);
+  fetch(apiUrl() + '/api/v1/analyze', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ input_dir: dir })
+  })
+    .then(function (response) {
+      if (!response.ok) return response.json()
+        .then(function (err) { throw new Error(err.error || 'HTTP ' + response.status); });
+      return response.json();
+    })
+    .then(function (data) {
+      renderReport(data.report);
+      refreshAnalyses();
+      setStatus('apiStatus', 'Анализ завершён', false);
+    })
+    .catch(function (err) {
+      setStatus('apiStatus', 'Ошибка: ' + err.message, true);
+    });
+}
+
+// ---------------------------------------------------------------------------
+// Рендер отчёта (общий для обоих режимов)
+// ---------------------------------------------------------------------------
+
+function renderReport(report) {
+  var incident = report.incident || {};
+  var stats = report.stats || {};
+  var sev = stats.by_severity || {};
+
+  document.getElementById('result').style.display = '';
+
+  // Вердикт
+  var badge = document.getElementById('verdictBadge');
+  badge.className = 'badge ' + (incident.detected ? 'bad' : 'good');
+  badge.textContent = incident.detected ? 'ИНЦИДЕНТ ПОДТВЕРЖДЁН'
+                                        : 'ИНЦИДЕНТ НЕ ПОДТВЕРЖДЁН';
+  document.getElementById('verdictRisk').innerHTML =
+    'Оценка риска: <b>' + (incident.risk_score || 0).toFixed(1) +
+    ' / 10</b> (уровень «' + esc(incident.risk_level || '—') + '»)';
+
+  var scan = report.scan || {};
+  document.getElementById('verdictRules').innerHTML =
+    'Скан: <b>' + esc(scan.name || '—') + '</b>' +
+    (scan.input ? ' · ' + esc(scan.input) : '');
+  document.getElementById('verdictCats').innerHTML = incident.categories && incident.categories.length
+    ? 'Категории: <b>' + esc(incident.categories.join(', ')) + '</b>' : '';
+
+  // Риск-метр
+  var risk = incident.risk_score || 0;
+  var thr = incident.threshold || 7;
+  document.getElementById('meter').innerHTML =
+    '<div class="mark" style="left:calc(' + (risk / 10 * 100) + '% - 2px)"></div>' +
+    '<div class="thr" style="left:' + (thr / 10 * 100) + '%"></div>';
+  document.getElementById('meterRisk').textContent = 'риск ' + risk.toFixed(1);
+  document.getElementById('meterThr').textContent = 'порог ' + thr.toFixed(1);
+
+  document.getElementById('decisionText').textContent = incident.decision || '';
+
+  // Карточки статистики
+  var cards = [
+    [stats.total || 0, 'всего находок', ''],
+    [sev.critical || 0, 'critical', 'var(--critical)'],
+    [sev.high || 0, 'high', 'var(--high)'],
+    [sev.medium || 0, 'medium', 'var(--medium)'],
+    [stats.open_ports || 0, 'открытых портов', ''],
+    [stats.targets || 0, 'целей', '']
+  ];
+  document.getElementById('statsRow').innerHTML = cards.map(function (card) {
+    return '<div class="stat"><div class="num" style="color:' +
+      (card[2] || 'var(--ink)') + '">' + card[0] + '</div><div class="lbl">' +
+      esc(card[1]) + '</div></div>';
+  }).join('');
+
+  // Полосы серьёзности
+  var maxCount = 1;
+  SEV_ORDER.forEach(function (key) { maxCount = Math.max(maxCount, sev[key] || 0); });
+  document.getElementById('severityBars').innerHTML = SEV_ORDER.map(function (key) {
+    var count = sev[key] || 0;
+    return '<div class="brow"><div class="cap">' + esc(SEV_LABEL[key]) + '</div>' +
+      '<div class="track"><div class="fill" style="width:' +
+      Math.round(count / maxCount * 100) + '%;background:' + SEV_COLOR[key] +
+      '"></div></div><div class="cap">' + count + '</div></div>';
+  }).join('');
+
+  // Сработавшие правила
+  var rules = report.rules_triggered || [];
+  document.getElementById('rulesList').innerHTML = rules.length
+    ? rules.map(function (rule) {
+        return '<div style="border-left:3px solid var(--accent); padding:10px 14px; ' +
+          'margin-bottom:10px; background:var(--panel2); border-radius:0 8px 8px 0">' +
+          '<div class="rule-head"><b>' + esc(rule.name) + '</b>' +
+          '<span class="rid">' + esc(rule.id) + '</span>' +
+          '<span class="kv">' + esc(rule.category) + '</span>' +
+          '<span class="risk">риск ' + rule.risk_score.toFixed(1) + '</span></div>' +
+          '<div class="kv">Находок: ' + rule.matched_count + ' (' +
+          esc((rule.matched || []).slice(0, 10).join(', ')) +
+          ((rule.matched || []).length > 10 ? '…' : '') + ')</div>' +
+          '<div style="margin-top:6px">' + esc(rule.description) + '</div></div>';
+      }).join('')
+    : '<div class="empty">Правила не сработали.</div>';
+
+  // Рекомендации
+  var recs = incident.recommendations || [];
+  document.getElementById('recsCard').style.display = recs.length ? '' : 'none';
+  document.getElementById('recsList').innerHTML = recs.map(function (rec, index) {
+    return '<li><b>' + (index + 1) + '.</b> ' + esc(rec) + '</li>';
+  }).join('');
+
+  // Фильтры серьёзности (единая точка генерации — renderFilterButtons)
+  activeFilter = 'all';
+  renderFilterButtons();
+
+  renderFindings(report.findings || []);
+
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+}
+
+function setFilter(key) {
+  activeFilter = key;
+  renderFilterButtons();
+  renderFindings(currentFindings);
+}
+
+var currentFindings = [];
+
+function renderFilterButtons() {
+  var counts = {};
+  currentFindings.forEach(function (f) {
+    counts[f.severity] = (counts[f.severity] || 0) + 1;
+  });
+  var filters = ['all'].concat(SEV_ORDER);
+  document.getElementById('sevFilters').innerHTML = filters.map(function (key) {
+    var label = key === 'all' ? 'все (' + currentFindings.length + ')'
+      : key + ' (' + (counts[key] || 0) + ')';
+    return '<div class="f' + (activeFilter === key ? ' on' : '') +
+      '" data-key="' + key + '" onclick="setFilter(\'' + key + '\')">' +
+      esc(label) + '</div>';
+  }).join('');
+}
+
+function renderFindings(findings) {
+  currentFindings = findings;
+  var visible = findings;
+  if (activeFilter !== 'all') {
+    visible = findings.filter(function (f) { return f.severity === activeFilter; });
+  }
+  document.getElementById('findingsBody').innerHTML = visible.length
+    ? visible.map(function (f) {
+        var svc = [];
+        if (f.port != null) svc.push(f.port + '/' + (f.protocol || '?'));
+        var bits = [f.service, f.product, f.version].filter(Boolean);
+        if (bits.length) svc.push(bits.join(' '));
+        return '<tr><td class="mono">' + esc(f.id) + '</td>' +
+          '<td>' + esc(f.target) + '</td>' +
+          '<td>' + esc((f.sources || []).join(', ')) + '</td>' +
+          '<td>' + esc(f.type) + '</td>' +
+          '<td>' + esc(svc.join('<br>')) + '</td>' +
+          '<td><span class="sev ' + esc(f.severity) + '">' + esc(f.severity) + '</span></td>' +
+          '<td class="mono">' + esc(f.cwe || '—') + '</td>' +
+          '<td>' + esc(f.description) + '</td></tr>';
+      }).join('')
+    : '<tr><td colspan="8" class="empty">Находок с выбранной серьёзностью нет.</td></tr>';
+}
+</script>
+</body>
+</html>

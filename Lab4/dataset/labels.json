@@ -1,0 +1,15 @@
+{
+  "description": "Экспертная разметка тестовых сценариев: true — в логах содержится инцидент ИБ, false — инцидента нет.",
+  "scenarios": {
+    "01_clean_web": false,
+    "02_telnet_exposed": true,
+    "03_old_apache_git": true,
+    "04_database_exposed": true,
+    "05_misconfig_only": false,
+    "06_windows_smb_rdp": true,
+    "07_many_ports": true,
+    "08_weak_crypto_old_ssh": true,
+    "09_sqli_web": true,
+    "10_mixed_low": false
+  }
+}

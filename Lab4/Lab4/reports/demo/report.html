@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИАС БИ «Argus» — отчёт «demo»</title>
+<style>
+:root {
+  --critical: #c62828; --high: #ef6c00; --medium: #f9a825; --low: #2e7d32;
+  --info: #546e7a; --ink: #1c2733; --muted: #607080; --bg: #f4f6f8;
+  --card: #ffffff; --line: #dde4ea; --accent: #0f4c81;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+       background: var(--bg); color: var(--ink); font-size: 14px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 28px 0 12px; color: var(--accent);
+     text-transform: uppercase; letter-spacing: .06em; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.verdict { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.badge { display: inline-block; padding: 8px 18px; border-radius: 8px;
+         font-size: 15px; font-weight: 700; color: #fff; }
+.badge.detected { background: var(--critical); }
+.badge.clean { background: var(--low); }
+.kv { font-size: 13px; color: var(--muted); }
+.kv b { color: var(--ink); font-size: 15px; }
+.meter { position: relative; height: 14px; border-radius: 7px; margin: 14px 0 4px;
+         background: linear-gradient(90deg, #2e7d32 0%, #f9a825 45%,
+                                     #ef6c00 70%, #c62828 100%); }
+.meter .mark { position: absolute; top: -5px; width: 4px; height: 24px;
+               background: #102a43; border-radius: 2px; }
+.meter .thr { position: absolute; top: -5px; width: 0; height: 24px;
+              border-left: 2px dashed #37474f; }
+.meter-caption { display: flex; justify-content: space-between;
+                 font-size: 12px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+         gap: 12px; margin-bottom: 14px; }
+.stat { background: var(--card); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 16px; }
+.stat .num { font-size: 26px; font-weight: 700; }
+.stat .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.num.critical { color: var(--critical); } .num.high { color: var(--high); }
+.num.medium { color: var(--medium); } .num.low { color: var(--low); }
+.num.info { color: var(--info); }
+.bars .row { display: grid; grid-template-columns: 110px 1fr 46px;
+             gap: 10px; align-items: center; margin: 6px 0; }
+.bars .track { background: #e8edf2; border-radius: 5px; height: 16px; }
+.bars .fill { height: 16px; border-radius: 5px; min-width: 2px; }
+.bars .cap { font-size: 13px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line);
+         vertical-align: top; }
+th { background: #eef3f7; font-size: 12px; text-transform: uppercase;
+     letter-spacing: .04em; color: #455a64; }
+tr:hover td { background: #f8fafc; }
+.sev { display: inline-block; padding: 2px 9px; border-radius: 10px;
+       color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.sev.critical { background: var(--critical); } .sev.high { background: var(--high); }
+.sev.medium { background: var(--medium); color: #4e342e; }
+.sev.low { background: var(--low); } .sev.info { background: var(--info); }
+.mono { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; }
+.rule-card { border-left: 4px solid var(--accent); margin-bottom: 10px; }
+.rule-card .head { display: flex; gap: 10px; align-items: baseline;
+                   flex-wrap: wrap; }
+.rule-card .rid { font-family: Consolas, monospace; color: var(--muted); }
+.rule-card .risk { margin-left: auto; font-weight: 700; color: var(--high); }
+ul.recs { margin: 6px 0 0; padding-left: 20px; }
+ul.recs li { margin: 3px 0; }
+.files td.ok { color: var(--low); } .files td.skip { color: var(--muted); }
+.files td.err { color: var(--critical); }
+footer { color: var(--muted); font-size: 12px; margin-top: 26px;
+         text-align: center; }
+@media print { body { background: #fff; } .card { border: none; padding: 0; } }
+</style>
+</head><body><div class="wrap">
+<h1>ИАС БИ «Argus» — отчёт об анализе</h1>
+<div class="sub">Скан: <b>demo</b> · каталог: /home/z/my-project/download/Lab4/dataset/scenarios/03_old_apache_git · начало: 2026-12-04T18:32:54.299827 UTC · длительность: 16 мс</div>
+<div class="card"><div class="verdict">
+<span class="badge detected">ИНЦИДЕНТ ПОДТВЕРЖДЁН</span>
+<div class="kv">Оценка риска: <b>10.0 / 10</b> (уровень «critical»)</div>
+<div class="kv">Категории: <b>critical_finding, information_disclosure, injection, misconfiguration, vulnerable_component, weak_cryptography</b></div>
+<div class="kv">Сработало правил: <b>8</b></div>
+</div>
+
+    <div class="meter">
+      <div class="mark" style="left: calc(100.0% - 2px)"></div>
+      <div class="thr" style="left: 70.0%"></div>
+    </div>
+    <div class="meter-caption"><span>0</span><span>риск 10.0</span>
+    <span>порог 7.0</span><span>10</span></div>
+    
+<p>Инцидент подтверждён: сработало правил: 8; итоговая оценка риска 10.0 из 10 (уровень «critical», порог 7.0). Требуются меры по рекомендациям.</p>
+</div>
+<div class="cards">
+<div class="stat"><div class="num ">9</div><div class="lbl">всего находок</div></div>
+<div class="stat"><div class="num critical">1</div><div class="lbl">critical</div></div>
+<div class="stat"><div class="num high">1</div><div class="lbl">high</div></div>
+<div class="stat"><div class="num medium">2</div><div class="lbl">medium</div></div>
+<div class="stat"><div class="num ">3</div><div class="lbl">открытых портов</div></div>
+<div class="stat"><div class="num ">1</div><div class="lbl">целей</div></div>
+</div>
+<div class="card"><h2 style="margin-top:0">Распределение по серьёзности</h2><div class="bars">
+<div class="row"><div class="cap">критический</div><div class="track"><div class="fill" style="width:33%;background:#c62828"></div></div><div class="cap">1</div></div>
+<div class="row"><div class="cap">высокий</div><div class="track"><div class="fill" style="width:33%;background:#ef6c00"></div></div><div class="cap">1</div></div>
+<div class="row"><div class="cap">средний</div><div class="track"><div class="fill" style="width:66%;background:#f9a825"></div></div><div class="cap">2</div></div>
+<div class="row"><div class="cap">низкий</div><div class="track"><div class="fill" style="width:100%;background:#2e7d32"></div></div><div class="cap">3</div></div>
+<div class="row"><div class="cap">информационный</div><div class="track"><div class="fill" style="width:66%;background:#546e7a"></div></div><div class="cap">2</div></div>
+</div></div>
+<h2>Сработавшие экспертные правила</h2>
+<div class="card rule-card">
+<div class="head"><b>SQL-инъекция</b><span class="rid">R-08</span><span class="cap">инъекции</span><span class="risk">риск 9.5</span></div>
+<p>Обнаружена SQL-инъекция (CWE-89): возможен несанкционированный доступ к данным и их модификация.</p>
+<div class="kv">Находок по правилу: <b>1</b> (F007)</div>
+<ul class="recs">
+<li>Перевести запросы на параметризованные (prepared statements)</li>
+<li>Проверить все точки входа пользовательских данных</li>
+<li>Провести повторное сканирование после исправления</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Критическая находка сканера</b><span class="rid">R-15</span><span class="cap">критическая находка</span><span class="risk">риск 9.0</span></div>
+<p>Хотя бы одна находка классифицирована как critical (страховочное правило поверх профильных правил).</p>
+<div class="kv">Находок по правилу: <b>1</b> (F007)</div>
+<ul class="recs">
+<li>Немедленно подтвердить находку ручной проверкой</li>
+<li>Уведомить ответственного за информационную безопасность</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Доступ к исходному коду и резервным копиям</b><span class="rid">R-10</span><span class="cap">раскрытие информации</span><span class="risk">риск 8.0</span></div>
+<p>Обнаружен доступ к каталогу .git или файлам резервных копий (CWE-538): утечка исходного кода и секретов.</p>
+<div class="kv">Находок по правилу: <b>1</b> (F003)</div>
+<ul class="recs">
+<li>Запретить доступ к /.git/ и *.bak на веб-сервере</li>
+<li>Сменить секреты (ключи, пароли), которые могли попасть в утечку</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Устаревший Apache httpd</b><span class="rid">R-06</span><span class="cap">уязвимый компонент</span><span class="risk">риск 7.5</span></div>
+<p>Выявлена устаревшая версия Apache (2.2.x или 2.4.49/2.4.50) с известными уязвимостями, включая CVE-2021-41773 (обход пути).</p>
+<div class="kv">Находок по правилу: <b>2</b> (F002, F009)</div>
+<ul class="recs">
+<li>Обновить Apache до актуальной стабильной версии</li>
+<li>Проверить конфигурацию на обход путей (path traversal)</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Устаревший OpenSSH</b><span class="rid">R-07</span><span class="cap">уязвимый компонент</span><span class="risk">риск 7.5</span></div>
+<p>Выявлена версия OpenSSH ниже 7.4 с известными уязвимостями (в т.ч. CVE-2016-10009 при определённых конфигурациях).</p>
+<div class="kv">Находок по правилу: <b>1</b> (F001)</div>
+<ul class="recs">
+<li>Обновить OpenSSH до версии 9.x</li>
+<li>Отключить устаревшие алгоритмы в /etc/ssh/sshd_config</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Слабые версии TLS/SSL</b><span class="rid">R-13</span><span class="cap">слабая криптография</span><span class="risk">риск 7.0</span></div>
+<p>Служба принимает устаревшие протоколы SSLv2/SSLv3/TLS 1.0 (CWE-327): риск расшифровки и атак типа POODLE.</p>
+<div class="kv">Находок по правилу: <b>1</b> (F008)</div>
+<ul class="recs">
+<li>Отключить SSLv2/SSLv3/TLS 1.0, оставить TLS 1.2+</li>
+<li>Проверить конфигурацию шифров (Mozilla SSL Configuration Generator)</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Включён листинг каталогов</b><span class="rid">R-11</span><span class="cap">раскрытие информации</span><span class="risk">риск 5.5</span></div>
+<p>Веб-сервер отдаёт содержимое каталогов (CWE-548): раскрытие структуры приложения.</p>
+<div class="kv">Находок по правилу: <b>1</b> (F004)</div>
+<ul class="recs">
+<li>Отключить autoindex (Apache) или autoindex (nginx)</li>
+</ul>
+</div>
+<div class="card rule-card">
+<div class="head"><b>Отсутствуют protective-заголовки</b><span class="rid">R-12</span><span class="cap">несоответствие конфигурации</span><span class="risk">риск 4.0</span></div>
+<p>В ответах сервера отсутствуют X-Frame-Options / X-Content-Type-Options (CWE-1021, CWE-693).</p>
+<div class="kv">Находок по правилу: <b>1</b> (F005)</div>
+<ul class="recs">
+<li>Добавить заголовок X-Frame-Options: DENY</li>
+<li>Добавить заголовок X-Content-Type-Options: nosniff</li>
+</ul>
+</div>
+<h2>Рекомендации</h2><div class="card">
+<ul class="recs">
+<li><b>1.</b> Перевести запросы на параметризованные (prepared statements)</li>
+<li><b>2.</b> Проверить все точки входа пользовательских данных</li>
+<li><b>3.</b> Провести повторное сканирование после исправления</li>
+<li><b>4.</b> Немедленно подтвердить находку ручной проверкой</li>
+<li><b>5.</b> Уведомить ответственного за информационную безопасность</li>
+<li><b>6.</b> Запретить доступ к /.git/ и *.bak на веб-сервере</li>
+<li><b>7.</b> Сменить секреты (ключи, пароли), которые могли попасть в утечку</li>
+<li><b>8.</b> Обновить Apache до актуальной стабильной версии</li>
+<li><b>9.</b> Проверить конфигурацию на обход путей (path traversal)</li>
+<li><b>10.</b> Обновить OpenSSH до версии 9.x</li>
+<li><b>11.</b> Отключить устаревшие алгоритмы в /etc/ssh/sshd_config</li>
+<li><b>12.</b> Отключить SSLv2/SSLv3/TLS 1.0, оставить TLS 1.2+</li>
+<li><b>13.</b> Проверить конфигурацию шифров (Mozilla SSL Configuration Generator)</li>
+<li><b>14.</b> Отключить autoindex (Apache) или autoindex (nginx)</li>
+<li><b>15.</b> Добавить заголовок X-Frame-Options: DENY</li>
+<li><b>16.</b> Добавить заголовок X-Content-Type-Options: nosniff</li>
+</ul></div>
+<h2>Находки (нормализованный датасет)</h2>
+<div class="card">
+<table><thead><tr><th>ID</th><th>Цель</th><th>Источник</th><th>Тип</th><th>Порт / служба</th><th>Серьёзность</th><th>CWE</th><th>Описание</th></tr></thead><tbody>
+<tr><td class="mono">F001</td><td>192.168.10.20</td><td>nmap, masscan</td><td>service</td><td>22/tcp<br>ssh OpenSSH 5.3p1</td><td><span class="sev medium">medium</span></td><td class="mono">—</td><td>OpenSSH 5.3p1 на порту 22/tcp</td></tr>
+<tr><td class="mono">F002</td><td>192.168.10.20</td><td>nmap, masscan</td><td>service</td><td>80/tcp<br>http Apache httpd 2.2.15</td><td><span class="sev low">low</span></td><td class="mono">—</td><td>Apache httpd 2.2.15 на порту 80/tcp</td></tr>
+<tr><td class="mono">F003</td><td>192.168.10.20</td><td>nikto</td><td>vulnerability</td><td>80/tcp<br>http</td><td><span class="sev high">high</span></td><td class="mono">CWE-538</td><td>/.git/config: Git repository configuration file is accessible.</td></tr>
+<tr><td class="mono">F004</td><td>192.168.10.20</td><td>nikto</td><td>vulnerability</td><td>80/tcp<br>http</td><td><span class="sev medium">medium</span></td><td class="mono">CWE-548</td><td>Directory indexing found on /assets/.</td></tr>
+<tr><td class="mono">F005</td><td>192.168.10.20</td><td>nikto</td><td>vulnerability</td><td>80/tcp<br>http</td><td><span class="sev low">low</span></td><td class="mono">CWE-1021</td><td>Missing X-Frame-Options header. [/]</td></tr>
+<tr><td class="mono">F006</td><td>192.168.10.20</td><td>nikto</td><td>vulnerability</td><td>80/tcp<br>http</td><td><span class="sev info">info</span></td><td class="mono">—</td><td>OSVDB-12184: /?=PHPB8B5F2A0-3C92-11d3-A3A9-4C7B08C10000: Page reveals server information.</td></tr>
+<tr><td class="mono">F007</td><td>192.168.10.20</td><td>nikto</td><td>vulnerability</td><td>80/tcp<br>http</td><td><span class="sev critical">critical</span></td><td class="mono">CWE-89</td><td>SQL injection vulnerability found in parameter &#x27;id&#x27; of /search.php (integer-based, MySQL). [/search.php?id=1]</td></tr>
+<tr><td class="mono">F008</td><td>192.168.10.20</td><td>nmap</td><td>script</td><td>443/tcp<br>http</td><td><span class="sev info">info</span></td><td class="mono">—</td><td>Nmap script ssl-enum-ciphers: SSLv3: 
+    TLS_RSA_WITH_RC4_128_SHA
+  TLSv1.0: 
+    TLS_RSA_WITH_AES_128_CBC_SHA</td></tr>
+<tr><td class="mono">F009</td><td>192.168.10.20</td><td>nmap, masscan</td><td>service</td><td>443/tcp<br>http Apache httpd 2.2.15</td><td><span class="sev low">low</span></td><td class="mono">—</td><td>Apache httpd 2.2.15 (SSL/TLS) на порту 443/tcp</td></tr>
+</tbody></table>
+</div>
+<h2>Обработанные файлы</h2>
+<div class="card files"><table><thead><tr><th>Файл</th><th>Сканер</th><th>Парсер</th><th>Находок</th><th>Статус</th></tr></thead><tbody>
+<tr><td class="mono">masscan.json</td><td>masscan</td><td>python</td><td>3</td><td class="ok">обработан</td></tr>
+<tr><td class="mono">nikto.json</td><td>nikto</td><td>python</td><td>5</td><td class="ok">обработан</td></tr>
+<tr><td class="mono">nmap.xml</td><td>nmap</td><td>cpp</td><td>4</td><td class="ok">обработан</td></tr>
+</tbody></table></div>
+<footer>ИАС БИ «Argus» v1.0.0 · отчёт сформирован автоматически · 2026-12-04T18:32:54.316349 UTC</footer>
+</div></body></html>

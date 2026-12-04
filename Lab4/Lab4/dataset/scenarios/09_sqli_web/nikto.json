@@ -1,0 +1,3 @@
+{"nikto":"2.5.0","host":"app01.example.local","ip":"192.168.10.99","port":"80","url":"http://192.168.10.99:80/","datetime":"2024-11-15T10:05:00+00:00"}
+{"categories": ["vulnerable"], "IP": "192.168.10.99", "hostname": "app01.example.local", "osvdb": "0", "port": "80", "ssl": "false", "method": "GET", "url": "/api/v1/login?user=admin", "msg": "SQL injection vulnerability found in parameter 'user' of /api/v1/login (time-based blind, PostgreSQL)."}
+{"categories": ["info"], "IP": "192.168.10.99", "hostname": "app01.example.local", "osvdb": "0", "port": "80", "ssl": "false", "method": "GET", "url": "/", "msg": "Missing X-Frame-Options header."}

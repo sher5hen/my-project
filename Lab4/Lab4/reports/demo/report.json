@@ -1,0 +1,402 @@
+{
+  "system": {
+    "name": "Argus",
+    "title": "ИАС БИ «Argus»",
+    "version": "1.0.0"
+  },
+  "scan": {
+    "name": "demo",
+    "input": "/home/z/my-project/download/Lab4/dataset/scenarios/03_old_apache_git",
+    "started_at": "2026-12-04T18:32:54.299827+00:00",
+    "finished_at": "2026-12-04T18:32:54.316349+00:00",
+    "duration_ms": 16,
+    "files": [
+      {
+        "file": "masscan.json",
+        "scanner": "masscan",
+        "parser": "python",
+        "findings": 3,
+        "status": "ok",
+        "error": null
+      },
+      {
+        "file": "nikto.json",
+        "scanner": "nikto",
+        "parser": "python",
+        "findings": 5,
+        "status": "ok",
+        "error": null
+      },
+      {
+        "file": "nmap.xml",
+        "scanner": "nmap",
+        "parser": "cpp",
+        "findings": 4,
+        "status": "ok",
+        "error": null
+      }
+    ]
+  },
+  "findings": [
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nmap",
+        "masscan"
+      ],
+      "type": "service",
+      "protocol": "tcp",
+      "port": 22,
+      "service": "ssh",
+      "product": "OpenSSH",
+      "version": "5.3p1",
+      "state": "open",
+      "severity": "medium",
+      "cwe": null,
+      "cve": null,
+      "description": "OpenSSH 5.3p1 на порту 22/tcp",
+      "id": "F001",
+      "severity_weight": 5
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nmap",
+        "masscan"
+      ],
+      "type": "service",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": "Apache httpd",
+      "version": "2.2.15",
+      "state": "open",
+      "severity": "low",
+      "cwe": null,
+      "cve": null,
+      "description": "Apache httpd 2.2.15 на порту 80/tcp",
+      "id": "F002",
+      "severity_weight": 3
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nikto"
+      ],
+      "type": "vulnerability",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "found",
+      "severity": "high",
+      "cwe": "CWE-538",
+      "cve": null,
+      "description": "/.git/config: Git repository configuration file is accessible.",
+      "id": "F003",
+      "severity_weight": 8
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nikto"
+      ],
+      "type": "vulnerability",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "found",
+      "severity": "medium",
+      "cwe": "CWE-548",
+      "cve": null,
+      "description": "Directory indexing found on /assets/.",
+      "id": "F004",
+      "severity_weight": 5
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nikto"
+      ],
+      "type": "vulnerability",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "found",
+      "severity": "low",
+      "cwe": "CWE-1021",
+      "cve": null,
+      "description": "Missing X-Frame-Options header. [/]",
+      "id": "F005",
+      "severity_weight": 3
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nikto"
+      ],
+      "type": "vulnerability",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "found",
+      "severity": "info",
+      "cwe": null,
+      "cve": null,
+      "description": "OSVDB-12184: /?=PHPB8B5F2A0-3C92-11d3-A3A9-4C7B08C10000: Page reveals server information.",
+      "id": "F006",
+      "severity_weight": 1
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nikto"
+      ],
+      "type": "vulnerability",
+      "protocol": "tcp",
+      "port": 80,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "found",
+      "severity": "critical",
+      "cwe": "CWE-89",
+      "cve": null,
+      "description": "SQL injection vulnerability found in parameter 'id' of /search.php (integer-based, MySQL). [/search.php?id=1]",
+      "id": "F007",
+      "severity_weight": 10
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nmap"
+      ],
+      "type": "script",
+      "protocol": "tcp",
+      "port": 443,
+      "service": "http",
+      "product": null,
+      "version": null,
+      "state": "open",
+      "severity": "info",
+      "cwe": null,
+      "cve": null,
+      "description": "Nmap script ssl-enum-ciphers: SSLv3: \n    TLS_RSA_WITH_RC4_128_SHA\n  TLSv1.0: \n    TLS_RSA_WITH_AES_128_CBC_SHA",
+      "id": "F008",
+      "severity_weight": 1
+    },
+    {
+      "target": "192.168.10.20",
+      "sources": [
+        "nmap",
+        "masscan"
+      ],
+      "type": "service",
+      "protocol": "tcp",
+      "port": 443,
+      "service": "http",
+      "product": "Apache httpd",
+      "version": "2.2.15",
+      "state": "open",
+      "severity": "low",
+      "cwe": null,
+      "cve": null,
+      "description": "Apache httpd 2.2.15 (SSL/TLS) на порту 443/tcp",
+      "id": "F009",
+      "severity_weight": 3
+    }
+  ],
+  "stats": {
+    "total": 9,
+    "by_severity": {
+      "info": 2,
+      "low": 3,
+      "medium": 2,
+      "high": 1,
+      "critical": 1
+    },
+    "by_scanner": {
+      "nmap": 4,
+      "masscan": 3,
+      "nikto": 5
+    },
+    "by_target": {
+      "192.168.10.20": 9
+    },
+    "open_ports": 3,
+    "targets": 1
+  },
+  "rules_triggered": [
+    {
+      "id": "R-08",
+      "name": "SQL-инъекция",
+      "category": "injection",
+      "risk_score": 9.5,
+      "description": "Обнаружена SQL-инъекция (CWE-89): возможен несанкционированный доступ к данным и их модификация.",
+      "matched_count": 1,
+      "matched": [
+        "F007"
+      ],
+      "recommendations": [
+        "Перевести запросы на параметризованные (prepared statements)",
+        "Проверить все точки входа пользовательских данных",
+        "Провести повторное сканирование после исправления"
+      ]
+    },
+    {
+      "id": "R-15",
+      "name": "Критическая находка сканера",
+      "category": "critical_finding",
+      "risk_score": 9.0,
+      "description": "Хотя бы одна находка классифицирована как critical (страховочное правило поверх профильных правил).",
+      "matched_count": 1,
+      "matched": [
+        "F007"
+      ],
+      "recommendations": [
+        "Немедленно подтвердить находку ручной проверкой",
+        "Уведомить ответственного за информационную безопасность"
+      ]
+    },
+    {
+      "id": "R-10",
+      "name": "Доступ к исходному коду и резервным копиям",
+      "category": "information_disclosure",
+      "risk_score": 8.0,
+      "description": "Обнаружен доступ к каталогу .git или файлам резервных копий (CWE-538): утечка исходного кода и секретов.",
+      "matched_count": 1,
+      "matched": [
+        "F003"
+      ],
+      "recommendations": [
+        "Запретить доступ к /.git/ и *.bak на веб-сервере",
+        "Сменить секреты (ключи, пароли), которые могли попасть в утечку"
+      ]
+    },
+    {
+      "id": "R-06",
+      "name": "Устаревший Apache httpd",
+      "category": "vulnerable_component",
+      "risk_score": 7.5,
+      "description": "Выявлена устаревшая версия Apache (2.2.x или 2.4.49/2.4.50) с известными уязвимостями, включая CVE-2021-41773 (обход пути).",
+      "matched_count": 2,
+      "matched": [
+        "F002",
+        "F009"
+      ],
+      "recommendations": [
+        "Обновить Apache до актуальной стабильной версии",
+        "Проверить конфигурацию на обход путей (path traversal)"
+      ]
+    },
+    {
+      "id": "R-07",
+      "name": "Устаревший OpenSSH",
+      "category": "vulnerable_component",
+      "risk_score": 7.5,
+      "description": "Выявлена версия OpenSSH ниже 7.4 с известными уязвимостями (в т.ч. CVE-2016-10009 при определённых конфигурациях).",
+      "matched_count": 1,
+      "matched": [
+        "F001"
+      ],
+      "recommendations": [
+        "Обновить OpenSSH до версии 9.x",
+        "Отключить устаревшие алгоритмы в /etc/ssh/sshd_config"
+      ]
+    },
+    {
+      "id": "R-13",
+      "name": "Слабые версии TLS/SSL",
+      "category": "weak_cryptography",
+      "risk_score": 7.0,
+      "description": "Служба принимает устаревшие протоколы SSLv2/SSLv3/TLS 1.0 (CWE-327): риск расшифровки и атак типа POODLE.",
+      "matched_count": 1,
+      "matched": [
+        "F008"
+      ],
+      "recommendations": [
+        "Отключить SSLv2/SSLv3/TLS 1.0, оставить TLS 1.2+",
+        "Проверить конфигурацию шифров (Mozilla SSL Configuration Generator)"
+      ]
+    },
+    {
+      "id": "R-11",
+      "name": "Включён листинг каталогов",
+      "category": "information_disclosure",
+      "risk_score": 5.5,
+      "description": "Веб-сервер отдаёт содержимое каталогов (CWE-548): раскрытие структуры приложения.",
+      "matched_count": 1,
+      "matched": [
+        "F004"
+      ],
+      "recommendations": [
+        "Отключить autoindex (Apache) или autoindex (nginx)"
+      ]
+    },
+    {
+      "id": "R-12",
+      "name": "Отсутствуют protective-заголовки",
+      "category": "misconfiguration",
+      "risk_score": 4.0,
+      "description": "В ответах сервера отсутствуют X-Frame-Options / X-Content-Type-Options (CWE-1021, CWE-693).",
+      "matched_count": 1,
+      "matched": [
+        "F005"
+      ],
+      "recommendations": [
+        "Добавить заголовок X-Frame-Options: DENY",
+        "Добавить заголовок X-Content-Type-Options: nosniff"
+      ]
+    }
+  ],
+  "incident": {
+    "detected": true,
+    "risk_score": 10.0,
+    "risk_level": "critical",
+    "threshold": 7.0,
+    "categories": [
+      "critical_finding",
+      "information_disclosure",
+      "injection",
+      "misconfiguration",
+      "vulnerable_component",
+      "weak_cryptography"
+    ],
+    "triggered_rule_ids": [
+      "R-08",
+      "R-15",
+      "R-10",
+      "R-06",
+      "R-07",
+      "R-13",
+      "R-11",
+      "R-12"
+    ],
+    "recommendations": [
+      "Перевести запросы на параметризованные (prepared statements)",
+      "Проверить все точки входа пользовательских данных",
+      "Провести повторное сканирование после исправления",
+      "Немедленно подтвердить находку ручной проверкой",
+      "Уведомить ответственного за информационную безопасность",
+      "Запретить доступ к /.git/ и *.bak на веб-сервере",
+      "Сменить секреты (ключи, пароли), которые могли попасть в утечку",
+      "Обновить Apache до актуальной стабильной версии",
+      "Проверить конфигурацию на обход путей (path traversal)",
+      "Обновить OpenSSH до версии 9.x",
+      "Отключить устаревшие алгоритмы в /etc/ssh/sshd_config",
+      "Отключить SSLv2/SSLv3/TLS 1.0, оставить TLS 1.2+",
+      "Проверить конфигурацию шифров (Mozilla SSL Configuration Generator)",
+      "Отключить autoindex (Apache) или autoindex (nginx)",
+      "Добавить заголовок X-Frame-Options: DENY",
+      "Добавить заголовок X-Content-Type-Options: nosniff"
+    ],
+    "decision": "Инцидент подтверждён: сработало правил: 8; итоговая оценка риска 10.0 из 10 (уровень «critical», порог 7.0). Требуются меры по рекомендациям."
+  }
+}

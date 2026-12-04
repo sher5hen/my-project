@@ -1,0 +1,2 @@
+{"nikto":"2.5.0","host":"db01.example.local","ip":"192.168.10.31","port":"80","url":"http://192.168.10.31:80/","datetime":"2024-11-15T10:05:00+00:00"}
+{"categories": ["info"], "IP": "192.168.10.31", "hostname": "db01.example.local", "osvdb": "0", "port": "80", "ssl": "false", "method": "GET", "url": "/", "msg": "Server banner identifies itself as: nginx/1.24.0"}

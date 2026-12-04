@@ -1,0 +1,13 @@
+﻿id;target;sources;type;protocol;port;service;product;version;state;severity;severity_weight;cwe;cve;description
+F001;192.168.10.20;nmap,masscan;service;tcp;22;ssh;OpenSSH;5.3p1;open;medium;5;;;OpenSSH 5.3p1 на порту 22/tcp
+F002;192.168.10.20;nmap,masscan;service;tcp;80;http;Apache httpd;2.2.15;open;low;3;;;Apache httpd 2.2.15 на порту 80/tcp
+F003;192.168.10.20;nikto;vulnerability;tcp;80;http;;;found;high;8;CWE-538;;/.git/config: Git repository configuration file is accessible.
+F004;192.168.10.20;nikto;vulnerability;tcp;80;http;;;found;medium;5;CWE-548;;Directory indexing found on /assets/.
+F005;192.168.10.20;nikto;vulnerability;tcp;80;http;;;found;low;3;CWE-1021;;Missing X-Frame-Options header. [/]
+F006;192.168.10.20;nikto;vulnerability;tcp;80;http;;;found;info;1;;;OSVDB-12184: /?=PHPB8B5F2A0-3C92-11d3-A3A9-4C7B08C10000: Page reveals server information.
+F007;192.168.10.20;nikto;vulnerability;tcp;80;http;;;found;critical;10;CWE-89;;SQL injection vulnerability found in parameter 'id' of /search.php (integer-based, MySQL). [/search.php?id=1]
+F008;192.168.10.20;nmap;script;tcp;443;http;;;open;info;1;;;"Nmap script ssl-enum-ciphers: SSLv3: 
+    TLS_RSA_WITH_RC4_128_SHA
+  TLSv1.0: 
+    TLS_RSA_WITH_AES_128_CBC_SHA"
+F009;192.168.10.20;nmap,masscan;service;tcp;443;http;Apache httpd;2.2.15;open;low;3;;;Apache httpd 2.2.15 (SSL/TLS) на порту 443/tcp

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX - 192.168.10.60" start="1700000000" startstr="Fri Nov 15 10:00:00 2024" version="7.94" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1000" services="1-1000"/>
+<verbose level="1"/>
+<debugging level="0"/>
+<host starttime="1700000000" endtime="1700000030">
+<status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.168.10.60" addrtype="ipv4"/>
+<hostnames><hostname name="win01.corp.local" type="PTR"/></hostnames>
+<ports><extraports state="closed" count="996"><extrareasons reason="conn-refused" count="996"/></extraports>
+<port protocol="tcp" portid="135">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="msrpc" product="Microsoft Windows RPC" method="probed" conf="10"/>
+</port>
+<port protocol="tcp" portid="139">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="netbios-ssn" product="Microsoft Windows netbios-ssn" method="probed" conf="10"/>
+</port>
+<port protocol="tcp" portid="445">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="microsoft-ds" product="Windows 10 Pro 19045 microsoft-ds" extrainfo="workgroup: CORP" method="probed" conf="10"/>
+</port>
+<port protocol="tcp" portid="3389">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="ms-wbt-server" product="Microsoft Terminal Service" extrainfo="NLA enabled" method="probed" conf="10"/>
+</port></ports>
+<times srtt="1500" rttvar="500" to="100000"/>
+</host>
+<runstats><finished time="1700000030" timestr="Fri Nov 15 10:00:30 2024" elapsed="30.00" summary="Nmap done: 1 IP address (1 host up) scanned in 30.00 seconds" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>

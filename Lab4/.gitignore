@@ -1,0 +1,22 @@
+# Результаты сборки
+bin/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Результаты анализа (кроме демо-отчётов и отчётов об оценке)
+reports/*
+!reports/.gitkeep
+!reports/demo
+!reports/demo/**
+!reports/evaluation_report.json
+!reports/evaluation_report.md
+
+# Служебные файлы
+*.log
+.DS_Store

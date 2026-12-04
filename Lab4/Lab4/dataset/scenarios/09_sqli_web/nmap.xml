@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX - 192.168.10.99" start="1700000000" startstr="Fri Nov 15 10:00:00 2024" version="7.94" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="1000" services="1-1000"/>
+<verbose level="1"/>
+<debugging level="0"/>
+<host starttime="1700000000" endtime="1700000030">
+<status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.168.10.99" addrtype="ipv4"/>
+<hostnames><hostname name="app01.example.local" type="PTR"/></hostnames>
+<ports><extraports state="closed" count="998"><extrareasons reason="conn-refused" count="998"/></extraports>
+<port protocol="tcp" portid="80">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="http" product="Apache httpd" version="2.4.57" method="probed" conf="10"/>
+</port>
+<port protocol="tcp" portid="443">
+<state state="open" reason="syn-ack" reason_ttl="64"/>
+<service name="http" product="Apache httpd" version="2.4.57" tunnel="ssl" method="probed" conf="10"/>
+</port></ports>
+<times srtt="1500" rttvar="500" to="100000"/>
+</host>
+<runstats><finished time="1700000030" timestr="Fri Nov 15 10:00:30 2024" elapsed="30.00" summary="Nmap done: 1 IP address (1 host up) scanned in 30.00 seconds" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>
